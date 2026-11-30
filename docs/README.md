@@ -14,4 +14,4 @@ overview and feature list — everything below is the deep-dive material.
 > Looking for installation? [Quick Start](../README.md#download-and-install) in the main README,
 > or the [User Guide](./USER_GUIDE.md#quick-start) for the step-by-step version.
 
-If you spot something stale in here, [open an issue](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues) — docs drift faster than code.
+If you spot something stale in here, [open an issue](https://github.com/crmtechs/free-gst-billing-software/issues) — docs drift faster than code.

@@ -2225,8 +2225,8 @@ app.get('/api/check-update', async (req, res) => {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 4000);
     const [pkgRes, relRes] = await Promise.all([
-      fetch('https://raw.githubusercontent.com/IamRamgarhia/Free-GST-Billing-Software/main/package.json', { signal: ctrl.signal }).catch(() => null),
-      fetch('https://api.github.com/repos/IamRamgarhia/Free-GST-Billing-Software/releases/latest', {
+      fetch('https://raw.githubusercontent.com/crmtechs/free-gst-billing-software/main/package.json', { signal: ctrl.signal }).catch(() => null),
+      fetch('https://api.github.com/repos/crmtechs/free-gst-billing-software/releases/latest', {
         signal: ctrl.signal,
         headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'FreeGSTBill-update-check' },
       }).catch(() => null),
@@ -2515,7 +2515,7 @@ async function updateWithSetup() {
   } else {
     let asset;
     try {
-      const rel = await fetch('https://api.github.com/repos/IamRamgarhia/Free-GST-Billing-Software/releases/latest', {
+      const rel = await fetch('https://api.github.com/repos/crmtechs/free-gst-billing-software/releases/latest', {
         signal: AbortSignal.timeout(20000), headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'FreeGSTBill-updater' },
       });
       asset = rel.ok ? setupAssetFrom(await rel.json()) : null;

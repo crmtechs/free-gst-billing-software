@@ -6,8 +6,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-blue.svg)](#download-and-install)
-[![Latest release](https://img.shields.io/github/v/release/IamRamgarhia/Free-GST-Billing-Software?label=Latest&color=orange)](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest)
-[![GitHub Stars](https://img.shields.io/github/stars/IamRamgarhia/Free-GST-Billing-Software?style=social)](https://github.com/IamRamgarhia/Free-GST-Billing-Software)
+[![Latest release](https://img.shields.io/github/v/release/crmtechs/free-gst-billing-software?label=Latest&color=orange)](https://github.com/crmtechs/free-gst-billing-software/releases/latest)
+[![GitHub Stars](https://img.shields.io/github/stars/crmtechs/free-gst-billing-software?style=social)](https://github.com/crmtechs/free-gst-billing-software)
 [![Countries](https://img.shields.io/badge/Countries-23-blue.svg)](#what-it-does)
 
 **GST invoices, GSTR-1 and GSTR-3B files, GSTR-2B matching, TDS / TCS, stock, purchases and reports — free, on your own computer.**
@@ -16,13 +16,13 @@
 
 **A free invoice maker** for shop owners, freelancers, consultants, traders and small businesses in India: make a GST invoice, quotation, bill of supply, credit note or delivery challan in minutes and save it as a PDF. A free, open-source alternative to Tally, Vyapar, Zoho and myBillBook.
 
-<a href="https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing-Windows-Setup.exe"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Windows-Setup%20.exe-0078D4?style=for-the-badge&labelColor=334155" alt="Download for Windows (Setup program)" height="40"></a>&nbsp;<a href="#apple-mac"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Apple%20Mac-Install%20steps-111827?style=for-the-badge&labelColor=334155" alt="Install on an Apple Mac: one line in Terminal" height="40"></a>&nbsp;<a href="https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Linux-AppImage-E95420?style=for-the-badge&labelColor=334155" alt="Download for Linux (AppImage)" height="40"></a>&nbsp;<a href="https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20All-downloads-16a34a?style=for-the-badge&labelColor=334155" alt="All downloads: the latest release" height="40"></a>
+<a href="https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing-Windows-Setup.exe"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Windows-Setup%20.exe-0078D4?style=for-the-badge&labelColor=334155" alt="Download for Windows (Setup program)" height="40"></a>&nbsp;<a href="#apple-mac"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Apple%20Mac-Install%20steps-111827?style=for-the-badge&labelColor=334155" alt="Install on an Apple Mac: one line in Terminal" height="40"></a>&nbsp;<a href="https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Linux-AppImage-E95420?style=for-the-badge&labelColor=334155" alt="Download for Linux (AppImage)" height="40"></a>&nbsp;<a href="https://github.com/crmtechs/free-gst-billing-software/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20All-downloads-16a34a?style=for-the-badge&labelColor=334155" alt="All downloads: the latest release" height="40"></a>
 
 <a href="https://dicecodes.com/free-gst-software-documentation/"><img src="https://img.shields.io/badge/%F0%9F%93%96%20Documentation-Read%20the%20guide-2563eb?style=for-the-badge&labelColor=1d4ed8" alt="Read the documentation" height="40"></a>
 
-<sub>Each button always gets the newest version · Windows: the Setup program (about 35 MB) · Apple Mac: one line in Terminal · Linux: the AppImage, or the .deb on the <a href="https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest">release page</a> · <a href="#download-and-install">steps for every system</a></sub>
+<sub>Each button always gets the newest version · Windows: the Setup program (about 35 MB) · Apple Mac: one line in Terminal · Linux: the AppImage, or the .deb on the <a href="https://github.com/crmtechs/free-gst-billing-software/releases/latest">release page</a> · <a href="#download-and-install">steps for every system</a></sub>
 
-<a href="#your-first-invoice"><img src="https://img.shields.io/badge/%F0%9F%A7%BE%20First%20invoice-5%20minutes-7c3aed?style=for-the-badge&labelColor=334155" alt="Your first invoice in 5 minutes" height="30"></a> <a href="#screenshots"><img src="https://img.shields.io/badge/%F0%9F%93%B8%20See-screenshots-0369a1?style=for-the-badge&labelColor=334155" alt="Screenshots" height="30"></a> <a href="https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new/choose"><img src="https://img.shields.io/badge/%F0%9F%90%9B%20Report-a%20problem-b91c1c?style=for-the-badge&labelColor=334155" alt="Report a problem" height="30"></a> <a href="https://dicecodes.com/free-gst-software-documentation/support.html"><img src="https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20Support-the%20project-be123c?style=for-the-badge&labelColor=334155" alt="Support the project" height="30"></a>
+<a href="#your-first-invoice"><img src="https://img.shields.io/badge/%F0%9F%A7%BE%20First%20invoice-5%20minutes-7c3aed?style=for-the-badge&labelColor=334155" alt="Your first invoice in 5 minutes" height="30"></a> <a href="#screenshots"><img src="https://img.shields.io/badge/%F0%9F%93%B8%20See-screenshots-0369a1?style=for-the-badge&labelColor=334155" alt="Screenshots" height="30"></a> <a href="https://github.com/crmtechs/free-gst-billing-software/issues/new/choose"><img src="https://img.shields.io/badge/%F0%9F%90%9B%20Report-a%20problem-b91c1c?style=for-the-badge&labelColor=334155" alt="Report a problem" height="30"></a> <a href="https://dicecodes.com/free-gst-software-documentation/support.html"><img src="https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20Support-the%20project-be123c?style=for-the-badge&labelColor=334155" alt="Support the project" height="30"></a>
 
 </div>
 
@@ -90,11 +90,11 @@
 
 ## Download and install
 
-Every link gets the newest version. Your invoices stay on your computer, whichever way you pick. All files are on the [latest release](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest) page, under **Assets**.
+Every link gets the newest version. Your invoices stay on your computer, whichever way you pick. All files are on the [latest release](https://github.com/crmtechs/free-gst-billing-software/releases/latest) page, under **Assets**.
 
 ### Windows 10 / 11
 
-1. **[Download `Free-GST-Billing-Windows-Setup.exe`](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing-Windows-Setup.exe)** (about 35 MB).
+1. **[Download `Free-GST-Billing-Windows-Setup.exe`](https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing-Windows-Setup.exe)** (about 35 MB).
 2. **Double-click it** in your Downloads folder. If Windows says *"Windows protected your PC"*, click **More info**, then **Run anyway** (the Setup is not signed yet; nothing is wrong with it).
 3. **Your books:** first time? Leave *Start new books* ticked. Already using the app? Setup finds it and asks whether to keep your books where they are or copy them. **Your old folder is never changed or deleted.**
 4. **Click Install, then Finish.** The app opens in its own window.
@@ -107,7 +107,7 @@ No administrator password and nothing else to install. **Updates:** the app show
 2. Paste this line and press **Return**:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/IamRamgarhia/Free-GST-Billing-Software/main/install.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/crmtechs/free-gst-billing-software/main/install.sh | bash
    ```
 3. It installs in a few minutes and opens the app. macOS shows no warning. From then on, open **Free GST Billing** from Launchpad or the Dock. To update, use **Update** in the app, or paste the same line again; your books are kept.
 
@@ -117,12 +117,12 @@ For Intel and Apple silicon Macs, macOS 11 or newer. Full guide: [Install on a M
 <summary><b>Linux: Ubuntu, Linux Mint, Debian (.deb) or any 64-bit Linux (AppImage)</b></summary>
 
 **.deb (Ubuntu, Linux Mint, Debian)**
-1. On the [latest release](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest) page, under **Assets**, download **`free-gst-billing_<version>_amd64.deb`**.
+1. On the [latest release](https://github.com/crmtechs/free-gst-billing-software/releases/latest) page, under **Assets**, download **`free-gst-billing_<version>_amd64.deb`**.
 2. Double-click it, or in a Terminal: `sudo apt install ~/Downloads/free-gst-billing_*_amd64.deb`
 3. Open **Free GST Billing** from your applications menu.
 
 **AppImage (any 64-bit Linux)**
-1. **[Download `Free-GST-Billing-Linux-x86_64.AppImage`](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing-Linux-x86_64.AppImage)**.
+1. **[Download `Free-GST-Billing-Linux-x86_64.AppImage`](https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing-Linux-x86_64.AppImage)**.
 2. Right-click it → **Properties → Permissions** → tick *Allow executing file as program* (or `chmod +x Free-GST-Billing-Linux-x86_64.AppImage`).
 3. Double-click it.
 
@@ -133,7 +133,7 @@ Both keep your books in `~/.local/share/free-gst-billing-data`. To update, insta
 <details>
 <summary><b>NAS or home server (Docker)</b></summary>
 
-1. Download **`docker-compose.yml`** from the [latest release](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest). It uses the image `ghcr.io/iamramgarhia/free-gst-billing`.
+1. Download **`docker-compose.yml`** from the [latest release](https://github.com/crmtechs/free-gst-billing-software/releases/latest). It uses the image `ghcr.io/crmtechs/free-gst-billing`.
 2. Put your own 6 or 8 digit PIN in `FGSB_PIN`, then run `docker compose up -d`.
 3. Open the pairing link that `docker logs free-gst-billing` shows, on your phone or PC. On Docker Desktop (Windows or Mac), start it with `docker compose up -d`, not the Run button, and open `https://127.0.0.1:47443/pair` on that PC.
 
@@ -147,21 +147,21 @@ Every device is paired with a one-time code and the PIN, over HTTPS; nothing get
 **One line on Windows** (no download box to click through): press **Windows + R**, paste, press **Enter**:
 
 ```
-powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol='Tls12'; irm https://raw.githubusercontent.com/IamRamgarhia/Free-GST-Billing-Software/main/install.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol='Tls12'; irm https://raw.githubusercontent.com/crmtechs/free-gst-billing-software/main/install.ps1 | iex"
 ```
 
 It installs to `%LOCALAPPDATA%\Programs\Free GST Billing`, adds the icons and opens the app. The same line updates or repairs it; your data is backed up first and never touched.
 
 **The ZIP** (Linux or a NAS without Docker, or a Windows PC where you would rather not install anything):
-1. [Download `Free-GST-Billing.zip`](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing.zip) and **extract it first** (right-click → Extract All).
+1. [Download `Free-GST-Billing.zip`](https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing.zip) and **extract it first** (right-click → Extract All).
 2. Double-click **Free GST Billing - WINDOWS** (or **Free GST Billing - LINUX.sh**) and click **Install**.
 3. From then on, open the app from the **Free GST Billing** icon.
 
 **From the source code** (developers):
 
 ```bash
-git clone https://github.com/IamRamgarhia/Free-GST-Billing-Software.git
-cd Free-GST-Billing-Software
+git clone https://github.com/crmtechs/free-gst-billing-software.git
+cd free-gst-billing-software
 npm install
 npm start      # builds and serves on http://localhost:47371
 npm run dev    # live reload on http://localhost:5173
@@ -276,8 +276,8 @@ One update every Saturday. Dates are plans: if a week fills up, the least-used i
 
 </details>
 
-- 🐛 **[Report a problem](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new?template=bug_report.yml)**: the version, your computer and the steps help us fix it the same week.
-- 💡 **[Ask for a feature](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new?template=feature_request.yml)**: we read every request each week. Add a 👍 to an [open request](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues) to vote for it.
+- 🐛 **[Report a problem](https://github.com/crmtechs/free-gst-billing-software/issues/new?template=bug_report.yml)**: the version, your computer and the steps help us fix it the same week.
+- 💡 **[Ask for a feature](https://github.com/crmtechs/free-gst-billing-software/issues/new?template=feature_request.yml)**: we read every request each week. Add a 👍 to an [open request](https://github.com/crmtechs/free-gst-billing-software/issues) to vote for it.
 
 Every change: [CHANGELOG.md](./CHANGELOG.md), also in the app under **Support & About → What's new**.
 
@@ -289,7 +289,7 @@ Every change: [CHANGELOG.md](./CHANGELOG.md), also in the app under **Support & 
 - **It costs very little to keep going.** The app runs on your computer: there are no servers or cloud bills for us to pay.
 - **How we earn:** paid work for businesses that want it (custom features, setup and moving data in, support plans) and people who choose to support the project.
 
-**Support the project:** ⭐ star this repo · tell another business · [report a bug or ask for a feature](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new/choose) · 💛 UPI, any amount: `princeramgarhiaa-1@okaxis` (also as a QR code in the app, under **Support & About**).
+**Support the project:** ⭐ star this repo · tell another business · [report a bug or ask for a feature](https://github.com/crmtechs/free-gst-billing-software/issues/new/choose) · 💛 UPI, any amount: `princeramgarhiaa-1@okaxis` (also as a QR code in the app, under **Support & About**).
 
 **Work with DiceCodes:** custom software and web apps, customising this app for your business, setup and data migration, support plans. [contact@dicecodes.com](mailto:contact@dicecodes.com)
 
@@ -314,7 +314,7 @@ None of these touch your invoices.
 | Forgot the app PIN | In the app folder, create an empty text file named `RESET-PIN` and reload the app. The PIN is removed; invoices aren't touched. |
 | Mac / Linux: **"Node.js … is too old"** or **"not installed"** | The message lists the command for your system (`apt`, `dnf`, `pacman`, `apk`, `brew`). Install Node.js 26 (22 or newer works), then run the install again. |
 
-**Still stuck?** [Report a problem](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new?template=bug_report.yml) with the message and a screenshot (hide your GSTIN and bank details). More answers: [troubleshooting guide](https://dicecodes.com/free-gst-software-documentation/troubleshooting.html).
+**Still stuck?** [Report a problem](https://github.com/crmtechs/free-gst-billing-software/issues/new?template=bug_report.yml) with the message and a screenshot (hide your GSTIN and bank details). More answers: [troubleshooting guide](https://dicecodes.com/free-gst-software-documentation/troubleshooting.html).
 
 </details>
 
@@ -424,7 +424,7 @@ data/              your books when run from the source (not in git)
 
 **Google Drive (optional):** in the [Google Cloud Console](https://console.cloud.google.com/) create a project, enable the **Google Drive API**, create an **OAuth 2.0 Client ID** (Web application) with `http://localhost:47371` as an authorised JavaScript origin, then paste the Client ID in **Settings → Data & Backups** and click **Connect Google Drive**.
 
-**Contributing:** fork the repository, make a branch, commit, and open a pull request. Bug reports, feature ideas and documentation fixes are welcome on [Issues](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues).
+**Contributing:** fork the repository, make a branch, commit, and open a pull request. Bug reports, feature ideas and documentation fixes are welcome on [Issues](https://github.com/crmtechs/free-gst-billing-software/issues).
 
 </details>
 
@@ -433,8 +433,8 @@ data/              your books when run from the source (not in git)
 ## Contact
 
 - **Email:** [contact@dicecodes.com](mailto:contact@dicecodes.com)
-- **Report a problem:** [bug report form](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new?template=bug_report.yml) · **Ask for a feature:** [feature form](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues/new?template=feature_request.yml)
-- **Releases:** [GitHub Releases](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases) · **Documentation:** [dicecodes.com/free-gst-software-documentation](https://dicecodes.com/free-gst-software-documentation/)
+- **Report a problem:** [bug report form](https://github.com/crmtechs/free-gst-billing-software/issues/new?template=bug_report.yml) · **Ask for a feature:** [feature form](https://github.com/crmtechs/free-gst-billing-software/issues/new?template=feature_request.yml)
+- **Releases:** [GitHub Releases](https://github.com/crmtechs/free-gst-billing-software/releases) · **Documentation:** [dicecodes.com/free-gst-software-documentation](https://dicecodes.com/free-gst-software-documentation/)
 
 ## License
 
@@ -444,7 +444,7 @@ data/              your books when run from the source (not in git)
 
 <div align="center">
 
-[**⬇ Download**](#download-and-install) &nbsp;·&nbsp; [⭐ **Star on GitHub**](https://github.com/IamRamgarhia/Free-GST-Billing-Software) &nbsp;·&nbsp; [📖 **Documentation**](https://dicecodes.com/free-gst-software-documentation/) &nbsp;·&nbsp; [🐛 **Report a problem**](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues)
+[**⬇ Download**](#download-and-install) &nbsp;·&nbsp; [⭐ **Star on GitHub**](https://github.com/crmtechs/free-gst-billing-software) &nbsp;·&nbsp; [📖 **Documentation**](https://dicecodes.com/free-gst-software-documentation/) &nbsp;·&nbsp; [🐛 **Report a problem**](https://github.com/crmtechs/free-gst-billing-software/issues)
 
 <sub>Free GST billing software India · Free GST invoice software for small business · Open source GST billing software · Free alternative to Tally Prime Vyapar Zoho Books ClearTax myBillBook Marg ERP · No subscription invoice software · Offline billing software India · GSTR-1 GSTR-3B filing software free · GSTR-2B reconciliation tool free · TDS Form 26Q TCS Form 27EQ software · Section 194Q 206C(1H) TCS calculator with ₹50 lakh threshold · UTGST invoice software · CGST SGST IGST auto calculator · E-way bill JSON generator free · HSN SAC code invoice generator · Bill of Supply generator · Delivery Challan software · Credit Note Debit Note software · Proforma invoice estimate software · Composition scheme invoice · UPI QR invoice maker · Thermal receipt printer software 58mm 80mm · Direct vector thermal print software · POS billing software free India · Retail shop kirana billing software · Restaurant cafe billing software · Freelancer consultant invoice software India · Multi-currency invoice generator (USD EUR GBP AED SGD AUD) 23 countries · Country-aware VAT SST MwSt TVA PPN tax labels · Recurring invoice software · Payment receipt voucher software · Bulk PDF invoice export · Google Drive backup billing software · Automatic daily backup + Trash bin · Multi-business multi-GSTIN switcher · Multi-language invoice Hindi Tamil Marathi Bengali · Dark mode PWA billing app · Rich-text Terms & Conditions with 13 India presets · OCR bill scan tesseract · Ctrl+K command palette · Split-view live PDF preview · Income Tax (ITR) computation old vs new regime 234B 234C · Client credit balance carry-forward · Watermark DUPLICATE DRAFT PDF · Rule 48 multi-copy (Original Duplicate Triplicate) · WhatsApp share invoice PDF · Self-file GST return software · GST invoice software without subscription · No signup no login billing software · Vyapar alternative open source · Tally alternative free · Zoho Books alternative · ClearTax alternative · myBillBook alternative · Marg ERP alternative · Made in India</sub>
 

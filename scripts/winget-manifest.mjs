@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = 'IamRamgarhia/Free-GST-Billing-Software';
+const REPO = 'crmtechs/free-gst-billing-software';
 const ID = 'DiceCodes.FreeGSTBilling';
 const SETUP = 'Free-GST-Billing-Windows-Setup.exe';
 const SCHEMA = '1.28.0';

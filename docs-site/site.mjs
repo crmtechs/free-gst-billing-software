@@ -10,10 +10,10 @@ export const SITE = {
   url: 'https://dicecodes.com/free-gst-software-documentation/',
   publisher: { name: 'DiceCodes', url: 'https://dicecodes.com' },
   version: '1.10.87',
-  repo: 'https://github.com/IamRamgarhia/Free-GST-Billing-Software',
+  repo: 'https://github.com/crmtechs/free-gst-billing-software',
   // Always the newest release: GitHub resolves this to the latest release's
   // file of exactly this name (see docs/RELEASE_CHECKLIST.md, step 4b).
-  download: 'https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing.zip',
+  download: 'https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing.zip',
 };
 
 // Search-result titles and descriptions for the pages people search for most.

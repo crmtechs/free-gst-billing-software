@@ -2,7 +2,7 @@
 # Free GST Billing - one-line install, update and repair for macOS and Linux.
 #
 #   Open Terminal, paste this line, press Return:
-#   curl -fsSL https://raw.githubusercontent.com/IamRamgarhia/Free-GST-Billing-Software/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/crmtechs/free-gst-billing-software/main/install.sh | bash
 #
 # v1.10.83 - a file curl fetches carries no quarantine mark, so macOS
 # Gatekeeper shows no warning; and the release ZIP now carries its own
@@ -12,7 +12,7 @@
 # official build from nodejs.org is put inside the app folder (no sudo).
 #
 # To remove the app (it asks before deleting any data):
-#   curl -fsSL https://raw.githubusercontent.com/IamRamgarhia/Free-GST-Billing-Software/main/install.sh | bash -s -- --uninstall
+#   curl -fsSL https://raw.githubusercontent.com/crmtechs/free-gst-billing-software/main/install.sh | bash -s -- --uninstall
 #
 # Settings (environment variables, set for the shell that runs this):
 #   FREEGSTBILL_DIR   install into (or update) this folder
@@ -27,7 +27,7 @@
 
 set -eu
 
-ZIP_URL='https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing.zip'
+ZIP_URL='https://github.com/crmtechs/free-gst-billing-software/releases/latest/download/Free-GST-Billing.zip'
 # v1.10.86 - Node.js 26 LTS (supported to about April 2029). It needs macOS
 # 13.5 or newer and has no 32-bit ARM build: those computers get Node.js 22
 # (supported to April 2027) instead - see pick_node_version.
@@ -332,7 +332,7 @@ install_app() {
     || fail "The download could not be unpacked ($(tail -n 1 "$WORK/unpack.err")). It may be damaged, or the disk is full." 'Run the install line again.'
   NEW_SYS=$(find "$WORK/unpacked" -maxdepth 2 -type d -name _system | head -n 1)
   if [ -z "$NEW_SYS" ] || [ ! -f "$NEW_SYS/server.js" ] || [ ! -f "$NEW_SYS/node_modules/express/package.json" ]; then
-    fail 'The download is not a complete Free GST Billing package.' 'Run the install line again. If it happens again: https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues'
+    fail 'The download is not a complete Free GST Billing package.' 'Run the install line again. If it happens again: https://github.com/crmtechs/free-gst-billing-software/issues'
   fi
   BACKUP=''
   [ -z "$IS_UPDATE" ] || backup_data

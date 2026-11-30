@@ -144,7 +144,7 @@ gh release create v<VERSION> "release-build/Free-GST-Billing-v<VERSION>.zip" --t
 Then confirm what the updater will actually see:
 
 ```
-gh api repos/IamRamgarhia/Free-GST-Billing-Software/releases/latest \
+gh api repos/crmtechs/free-gst-billing-software/releases/latest \
   --jq '{tag: .tag_name, asset: .assets[0].name}'
 ```
 
