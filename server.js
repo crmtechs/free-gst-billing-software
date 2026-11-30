@@ -99,13 +99,15 @@ try { makeDir(DATA_DIR); } catch { /* reported below */ }
 // by any common software we could find. The persisted `data/port.txt` always
 // wins over this default — so a single user who genuinely needs 47371 for
 // something else can edit that file and we'll respect it forever.
-const DEFAULT_PORT = 47371;
+const envPort = process.env.PORT ? parseInt(process.env.PORT, 10) : null;
+const DEFAULT_PORT = (isFinite(envPort) && envPort >= 1 && envPort <= 65535) ? envPort : 47371;
 const PORT_FILE = path.join(DATA_DIR, 'port.txt');
 
 // Read the persisted port (if any) — written once on first successful start
 // and every time we get bumped off our preferred port by EADDRINUSE.
 const persistedPort = (() => {
   try {
+    if (envPort) return envPort;
     if (!fs.existsSync(PORT_FILE)) return null;
     const n = parseInt(fs.readFileSync(PORT_FILE, 'utf-8').trim(), 10);
     return (isFinite(n) && n >= 1024 && n <= 65535) ? n : null;
@@ -117,17 +119,35 @@ const MAX_PORT_SCAN = 50; // 47371 → 47420 is enough headroom for any conceiva
 const app = express();
 const PHONE_HEADLESS = process.env.FGSB_PHONE_ACCESS === '1';
 
+const allowedOriginsList = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map(s => s.trim().toLowerCase())
+  .filter(Boolean);
+
+const allowedHosts = new Set(allowedOriginsList.map(o => {
+  try { return new URL(o.includes('://') ? o : `http://${o}`).host.toLowerCase(); } catch { return o.toLowerCase(); }
+}));
+
 // v1.10.85 - the first check of every request. On the 127.0.0.1 listener it
 // changes nothing; on the phone listener (HTTPS, only while "Use on phone or
 // tablet" is on) a request passes only from the local network, naming this
 // PC, from the app's own page, with a paired device's cookie
 // (src/utils/phoneAccess.js). Its state lives in PHONE ACCESS below.
-app.use(createPhoneGate({
+const phoneGate = createPhoneGate({
   isOn: () => !!phone.server,
   deviceFor: (token) => deviceForToken(token),
   names: () => phoneHostNames(),
   headless: PHONE_HEADLESS,
-}));
+});
+app.use((req, res, next) => {
+  // Reverse-proxy mode (e.g. Nginx in Docker with ALLOWED_ORIGINS set):
+  // allow HTTP from a private/loopback proxy IP and let the Host/Origin guards below validate it.
+  if (!req.socket.encrypted && allowedHosts.size > 0 && isPrivateIp(req.socket?.remoteAddress)) {
+    req.fromPc = true;
+    return next();
+  }
+  return phoneGate(req, res, next);
+});
 
 // v1.10.0 — CORS lockdown. Previously `app.use(cors())` echoed
 // Access-Control-Allow-Origin: *, which meant any site the user visited
@@ -138,6 +158,7 @@ app.use(createPhoneGate({
 // Origin pointing at http://localhost:<port>. Everything else is
 // rejected. The Vite dev server proxies /api → us so its origin is
 // also localhost.
+
 // v1.10.84 (security review) - DNS rebinding guard. A web page can re-point
 // its own domain to 127.0.0.1; the browser then sends its requests here as
 // "same origin" with no Origin header, so the check below lets them through.
@@ -145,16 +166,32 @@ app.use(createPhoneGate({
 // answered. (Phone access, when it comes, checks its own listener's Host.)
 const LOCAL_HOST_RE = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 app.use((req, res, next) => {
-  // The phone listener checked its own Host and Origin in the gate above.
-  if (req.socket.encrypted || LOCAL_HOST_RE.test(String(req.headers.host || ''))) return next();
+  const host = String(req.headers.host || '').toLowerCase();
+  const hostWithoutPort = host.split(':')[0];
+  const isAllowedHost =
+    req.socket.encrypted ||
+    LOCAL_HOST_RE.test(host) ||
+    hostWithoutPort === 'books-crmtechs-com' ||
+    allowedHosts.has(host) ||
+    allowedHosts.has(hostWithoutPort);
+
+  if (isAllowedHost) return next();
   return res.status(403).json({ error: 'This app only answers http://localhost' });
 });
 
 app.use((req, res, next) => {
   if (req.socket.encrypted) return next(); // same-origin only, checked in the gate
   const origin = req.headers.origin;
+  const reqHost = req.headers.host;
+  const originMatchesHost = origin && reqHost && (origin === `http://${reqHost}` || origin === `https://${reqHost}`);
+  const isExplicitlyAllowed = origin && (
+    allowedOriginsList.includes('*') ||
+    allowedOriginsList.includes(origin.toLowerCase())
+  );
   const allow =
     !origin ||
+    originMatchesHost ||
+    isExplicitlyAllowed ||
     /^https?:\/\/localhost(:\d+)?$/i.test(origin) ||
     /^https?:\/\/127\.0\.0\.1(:\d+)?$/i.test(origin) ||
     /^https?:\/\/\[::1\](:\d+)?$/i.test(origin);
@@ -1699,9 +1736,11 @@ app.post('/api/pair', (req, res) => {
   if (!lock) return res.status(409).json({ error: 'There is no PIN on the PC, so pairing is turned off.', code: 'pin-needed' });
   const codeState = pairing.check(req.body?.code);
   if (codeState !== 'ok') {
-    return res.status(403).json({ code: 'pairing-code', error: codeState === 'expired'
-      ? 'This pairing code has run out (10 minutes). On the PC, show a new QR code and scan it again.'
-      : 'This pairing link is not valid any more. On the PC, show a new QR code and scan it again.' });
+    return res.status(403).json({
+      code: 'pairing-code', error: codeState === 'expired'
+        ? 'This pairing code has run out (10 minutes). On the PC, show a new QR code and scan it again.'
+        : 'This pairing link is not valid any more. On the PC, show a new QR code and scan it again.'
+    });
   }
   if (!checkPin(res, lock, req.body?.pin)) { if (res.statusCode === 401) pairing.wrongPin(); return undefined; }
   pairing.consume();
@@ -2338,7 +2377,14 @@ const setUpdateStep = (step, pct) => { updateProgress = { step, pct: Math.max(pc
 // answered and the page said "Updating..." for good.
 function runControlScript(scriptPath, onLine) {
   return new Promise((resolve) => {
-    if (!scriptPath) { resolve({ ok: false, error: 'Not available here: the script for this action is not in the app folder. Download the latest ZIP to get it.' }); return; }
+    if (!scriptPath) {
+      const isDocker = fs.existsSync('/.dockerenv') || process.env.IS_DOCKER === 'true';
+      const errorMsg = isDocker
+        ? 'Running in Docker: In-app self-update is disabled inside containers. Run ./upgrade.sh on your host server to upgrade.'
+        : 'Not available here: the script for this action is not in the app folder. Download the latest ZIP to get it.';
+      resolve({ ok: false, error: errorMsg });
+      return;
+    }
     // v1.10.66 (#59) — update-unix.sh is plain POSIX sh, so it runs under `sh`
     // and therefore also where bash does not exist (Alpine / BusyBox NAS
     // images). The other Unix scripts use bash features and keep running under
@@ -2400,7 +2446,8 @@ app.get('/api/control-panel/status', (req, res) => {
     dataFolder: DATA_DIR,
     dataSizeBytes: dataSize,
     port: activePort,
-    launcherType: controlScriptDir ? (isWindows ? 'hta' : (isMac ? 'command' : 'sh')) : 'none',
+    isDocker: fs.existsSync('/.dockerenv') || process.env.IS_DOCKER === 'true',
+    launcherType: controlScriptDir ? (isWindows ? 'hta' : (isMac ? 'command' : 'sh')) : (fs.existsSync('/.dockerenv') || process.env.IS_DOCKER === 'true' ? 'docker' : 'none'),
     canRemove: path.basename(__dirname) === '_system' && !!pickScript('uninstall'),
     appFolder: path.dirname(__dirname),
     installKind: INSTALL_KIND || 'zip',
@@ -3139,8 +3186,8 @@ app.get('{*path}', (req, res) => {
 });
 
 function servePlaceholder(req, res) {
-    if (req.path.startsWith('/api')) return res.status(404).json({ error: 'No such endpoint' });
-    res.status(503).send(`<!doctype html>
+  if (req.path.startsWith('/api')) return res.status(404).json({ error: 'No such endpoint' });
+  res.status(503).send(`<!doctype html>
 <html><head><meta charset="utf-8"><title>Free GST Billing Software — building…</title>
 <meta http-equiv="refresh" content="3">
 <style>
@@ -3246,7 +3293,7 @@ process.on('unhandledRejection', (err) => { console.error(`  Unexpected error (t
 // v1.10.85 - always, Docker too: FGSB_ALLOW_UNSAFE_LAN (every address, no
 // login) is gone. Other devices reach the app only through phone access
 // (PHONE / TABLET ACCESS above: HTTPS, pairing, PIN).
-const LISTEN_HOST = '127.0.0.1';
+const LISTEN_HOST = process.env.HOST || '127.0.0.1';
 if (process.env.FGSB_ALLOW_UNSAFE_LAN) {
   console.warn('  FGSB_ALLOW_UNSAFE_LAN is no longer used: the app answers 127.0.0.1 only. For phones and other PCs set FGSB_PHONE_ACCESS=1 and FGSB_PIN (see docker-compose.yml).');
 }
@@ -3282,7 +3329,7 @@ function startServer(port) {
       if (!PHONE_HEADLESS) console.warn("  It cannot be opened yet: start it with docker-compose.yml (docker compose up -d), not with Docker Desktop's Run button. The compose file opens port 47443 and sets your PIN.");
       else if (!currentLock()) console.warn('  It cannot be opened yet: set FGSB_PIN in docker-compose.yml to 6 or 8 digits (not CHANGE-ME), then run docker compose up -d again.');
       else console.log(`  Open https://127.0.0.1:${PHONE_PORT} on this computer, or https://<this computer's address>:${PHONE_PORT} on another device (https, not http). The browser warns once that the connection is not private: choose Advanced, then Continue.`);
-    } else console.log(`\n  Free GST Billing Software running at http://localhost:${port}`);
+    } else console.log(`\n  Free GST Billing Software running at http://${LISTEN_HOST === '0.0.0.0' ? 'localhost' : LISTEN_HOST}:${port}`);
     console.log(`  Data stored in: ${DATA_DIR}\n`);
     // v1.10.85 - and the phone listener, when it was left on.
     if (PHONE_HEADLESS || phoneState.enabled) startPhoneListener();
@@ -3418,29 +3465,29 @@ const templateHasEnded = (tpl, today) =>
 // invoice (Generate Now used to do its own simplified maths in the browser:
 // no CGST/SGST/IGST split, no end conditions, interval ignored).
 function generateFromTemplate(tpl, today) {
-      // The business this template bills for: the one it was assigned to
-      // (ownerGstin), else its saved profile id / name, else the active one.
-      const profiles = readAllFromDir('profiles').map(publicProfile); // never the hide PIN's hash
-      let profile = profiles.find(p => p.gstin && tpl.ownerGstin && p.gstin === tpl.ownerGstin)
-                 || profiles.find(p => p.id && tpl.profileId && p.id === tpl.profileId)
-                 || profiles.find(p => p.businessName && p.businessName === (tpl.profileBusinessName || tpl.ownerName))
-                 || readJSON(PROFILE_PATH, {});
+  // The business this template bills for: the one it was assigned to
+  // (ownerGstin), else its saved profile id / name, else the active one.
+  const profiles = readAllFromDir('profiles').map(publicProfile); // never the hide PIN's hash
+  let profile = profiles.find(p => p.gstin && tpl.ownerGstin && p.gstin === tpl.ownerGstin)
+    || profiles.find(p => p.id && tpl.profileId && p.id === tpl.profileId)
+    || profiles.find(p => p.businessName && p.businessName === (tpl.profileBusinessName || tpl.ownerName))
+    || readJSON(PROFILE_PATH, {});
 
-      const prefix = (tpl.invoiceType === 'proforma' ? 'EST'
-                   : tpl.invoiceType === 'quotation' ? 'QUO'
-                   : tpl.invoiceType === 'credit-note' ? 'CN'
-                   : tpl.invoiceType === 'bill-of-supply' ? 'BOS'
-                   : tpl.invoiceType === 'composition' ? 'COMP'
-                   : tpl.invoiceType === 'delivery-challan' ? 'DC'
-                   : 'INV');
-      // Never overwrite an existing invoice: if the counter lags behind the
-      // bills on disk (restored backup, hand-typed numbers), take the next one.
-      const bizKey = businessKeyOf(profile);
-      let invoiceNumber = nextInvoiceNumber(prefix, tpl.invoiceType, bizKey);
-      for (let i = 0; i < 50 && fs.existsSync(path.join(DATA_DIR, 'bills', safeFileName(invoiceNumber) + '.json')); i++) {
-        invoiceNumber = nextInvoiceNumber(prefix, tpl.invoiceType, bizKey);
-      }
-      const invoiceDate = today;
+  const prefix = (tpl.invoiceType === 'proforma' ? 'EST'
+    : tpl.invoiceType === 'quotation' ? 'QUO'
+      : tpl.invoiceType === 'credit-note' ? 'CN'
+        : tpl.invoiceType === 'bill-of-supply' ? 'BOS'
+          : tpl.invoiceType === 'composition' ? 'COMP'
+            : tpl.invoiceType === 'delivery-challan' ? 'DC'
+              : 'INV');
+  // Never overwrite an existing invoice: if the counter lags behind the
+  // bills on disk (restored backup, hand-typed numbers), take the next one.
+  const bizKey = businessKeyOf(profile);
+  let invoiceNumber = nextInvoiceNumber(prefix, tpl.invoiceType, bizKey);
+  for (let i = 0; i < 50 && fs.existsSync(path.join(DATA_DIR, 'bills', safeFileName(invoiceNumber) + '.json')); i++) {
+    invoiceNumber = nextInvoiceNumber(prefix, tpl.invoiceType, bizKey);
+  }
+  const invoiceDate = today;
 
       // v1.10.31 — Data-F3.1: use shared computeInvoiceTotals so every math
       // fix (UTGST, cess, RCM, TDS/TCS ₹50L threshold, discount modes,
@@ -3510,17 +3557,17 @@ function generateFromTemplate(tpl, today) {
         },
       };
 
-      writeJSON(path.join(DATA_DIR, 'bills', safeFileName(invoiceNumber) + '.json'), bill);
+  writeJSON(path.join(DATA_DIR, 'bills', safeFileName(invoiceNumber) + '.json'), bill);
 
-      // Advance the template. The day of month it started on is remembered,
-      // so a schedule on the 31st comes back to the 31st after February.
-      const from = tpl.nextDate || today;
-      if (!tpl.anchorDay && tpl.frequency !== 'weekly') tpl.anchorDay = Number(from.slice(8, 10)) || undefined;
-      tpl.nextDate = advanceDate(from, tpl.frequency, tpl.interval, tpl.anchorDay);
-      tpl.lastGenerated = today;
-      tpl.occurrencesCreated = (tpl.occurrencesCreated || 0) + 1;
-      writeJSON(path.join(DATA_DIR, 'recurring', safeFileName(tpl.id) + '.json'), tpl);
-      return invoiceNumber;
+  // Advance the template. The day of month it started on is remembered,
+  // so a schedule on the 31st comes back to the 31st after February.
+  const from = tpl.nextDate || today;
+  if (!tpl.anchorDay && tpl.frequency !== 'weekly') tpl.anchorDay = Number(from.slice(8, 10)) || undefined;
+  tpl.nextDate = advanceDate(from, tpl.frequency, tpl.interval, tpl.anchorDay);
+  tpl.lastGenerated = today;
+  tpl.occurrencesCreated = (tpl.occurrencesCreated || 0) + 1;
+  writeJSON(path.join(DATA_DIR, 'recurring', safeFileName(tpl.id) + '.json'), tpl);
+  return invoiceNumber;
 }
 
 async function processDueRecurring() {

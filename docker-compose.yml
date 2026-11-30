@@ -1,0 +1,22 @@
+services:
+  books-crmtechs-com:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: books-crmtechs-com:latest
+    container_name: books-crmtechs-com
+    hostname: books-crmtechs-com
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=47371
+      - ALLOWED_ORIGINS=https://books.crmtechs.com
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./data:/app/data
+    networks:
+      - nginx
+
+networks:
+  nginx:
+    external: true
